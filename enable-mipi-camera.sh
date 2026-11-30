@@ -465,8 +465,16 @@ report() {
     done
     camhal=$(installed_matching 'libcamhal-*')
     meta=$(installed_matching 'oem-sutton-*')
-    bad "libcamhal packages: ${camhal:-none installed}"
-    bad "oem-sutton meta packages: ${meta:-none installed}"
+    if [[ -n $camhal ]]; then
+        ok "libcamhal packages installed: $camhal"
+    else
+        bad "libcamhal packages: none installed"
+    fi
+    if [[ -n $meta ]]; then
+        ok "oem-sutton meta packages installed: $meta"
+    else
+        bad "oem-sutton meta packages: none installed"
+    fi
 }
 
 # ---------------------------------------------------------------------------
