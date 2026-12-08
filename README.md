@@ -74,10 +74,9 @@ Detected from sysfs and checked against the drivers from
   The script detects TPM-backed full disk encryption and stops before
   changing anything.
 - Reboot after installation to load the new modules.
-- If the camera fails with `Requesting signed firmware ...` after a kernel
+- If the camera fails with `Requesting signed firmware ...` after a kernel update, the IPU driver may have been pulled into the initramfs without its firmware. Rebuild it with `sudo update-initramfs -k $(uname -r) -u`.
 
 ## Known issues
 
  - sony IMX471 sensor https://github.com/intel/ipu7-camera-hal/pull/107/
-  update, the IPU driver may have been pulled into the initramfs without its
-  firmware. Rebuild it with `sudo update-initramfs -k $(uname -r) -u`.
+
